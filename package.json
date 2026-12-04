@@ -1,0 +1,16 @@
+{
+  "name": "campus-vms-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated Campus Visitor Management System (VMS) monorepo",
+  "scripts": {
+    "install:all": "npm --prefix campus-vms/backend install && npm --prefix campus-vms/frontend install",
+    "dev": "node scripts/dev.mjs",
+    "dev:backend": "npm --prefix campus-vms/backend run dev",
+    "dev:frontend": "npm --prefix campus-vms/frontend run dev",
+    "start:backend": "npm --prefix campus-vms/backend start",
+    "seed": "npm --prefix campus-vms/backend run seed",
+    "test": "npm --prefix campus-vms/backend test",
+    "build": "npm --prefix campus-vms/frontend run build"
+  }
+}
