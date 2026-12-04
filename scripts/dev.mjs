@@ -1,14 +1,20 @@
-const { spawn } = require('node:child_process');
-const path = require('node:path');
+import { spawn } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
-const npmBin = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+const isWindows = process.platform === 'win32';
 
 function launch(name, prefix) {
-  const child = spawn(npmBin, ['--prefix', prefix, 'run', 'dev'], {
+  const command = isWindows ? 'cmd.exe' : 'npm';
+  const args = isWindows
+    ? ['/d', '/s', '/c', 'npm.cmd', '--prefix', prefix, 'run', 'dev']
+    : ['--prefix', prefix, 'run', 'dev'];
+
+  const child = spawn(command, args, {
     cwd: rootDir,
     stdio: 'inherit',
-    shell: process.platform === 'win32',
   });
 
   child.on('exit', (code) => {
